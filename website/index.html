@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Repo-MCP</title><meta name="description" content="Ingest the Markdown docs of any GitHub repository and ask questions about them, with answers grounded in the source files.">
+<meta property="og:title" content="Repo-MCP"><meta property="og:description" content="Ingest the Markdown docs of any GitHub repository and ask questions about them, with answers grounded in the source files."><meta property="og:type" content="website"><meta property="og:url" content="https://bishal7448.github.io/repo_mcp/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c4a5e'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ff8a5c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700;800&display=swap">
+<style>:root{--a:#0c4a5e;--ai:#fff;--b:#ff8a5c;--bi:#33140a;--ink:#0a2a35;--tint:#eaf5f8;--f:"IBM Plex Sans"}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 var(--f),system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.hero{background:var(--a);color:var(--ai);padding:26px 0 60px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-weight:600}
+nav a{color:inherit;padding:10px 0}nav div{display:flex;gap:22px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;margin-top:36px}
+h1{font-size:clamp(36px,5vw,54px);line-height:1.05;margin:0 0 18px;font-weight:800;text-wrap:balance}
+.top>div:first-child>p{font-size:19px;max-width:34em;margin:0 0 26px}
+.btn{display:inline-block;background:var(--b);color:var(--bi);border:0;border-radius:8px;padding:12px 20px;min-height:46px;font:700 16px var(--f),sans-serif;text-decoration:none;cursor:pointer}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.fig{background:#fff;color:var(--ink);border-radius:14px;padding:22px}
+section{padding:64px 0}section.t{background:var(--tint)}
+h2{font-size:clamp(28px,3.4vw,38px);line-height:1.1;margin:0 0 26px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:30px 36px}.g p{margin:0}
+ol.g{list-style:none;padding:0;margin:0;counter-reset:s}ol.g li{border-top:4px solid var(--a);padding-top:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid #0002;vertical-align:top}
+.scroll{overflow-x:auto}
+pre{background:var(--ink);color:#fff;border-radius:10px;padding:18px 20px;overflow-x:auto;font:15px/1.7 ui-monospace,Consolas,monospace;margin:0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;overflow-wrap:anywhere}
+label{font-weight:600;display:block;font-size:15px}input,textarea,select{font:16px var(--f),sans-serif;width:100%;padding:10px 12px;border:1.5px solid #0004;border-radius:8px;background:#fff;color:inherit}input[type=range]{padding:0;height:32px;accent-color:var(--a)}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.note{font-size:15px;opacity:.8;margin:14px 0 0}
+footer{background:var(--ink);color:#fff;padding:36px 0}footer a{color:#fff}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:22px}section{padding:46px 0}.fig{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.ask{display:flex;gap:10px;margin:8px 0 16px;flex-wrap:wrap}.ask input{flex:1 1 200px}.h{padding:14px 0;border-top:1px solid #0002}.h header{display:flex;justify-content:space-between;gap:12px;font-weight:700}.h p{margin:4px 0 0;font-size:16px}.h i{display:block;height:6px;border-radius:3px;background:#ff8a5c;margin-top:8px}#hits{min-height:330px}</style></head><body>
+<header class="hero"><div class="w"><nav><span>Repo-MCP</span><div><a href="https://github.com/bishal7448/repo_mcp">GitHub</a></div></nav>
+<div class="top"><div><h1>Ask a GitHub repo what its docs say</h1><p>Repo-MCP reads the Markdown files of a repository, stores them as vectors, and answers your questions using only what those files contain.</p><a class="btn" href="https://github.com/bishal7448/repo_mcp">View the code</a></div><div class="fig"><label for="q">Ask about this project</label><div class="ask"><input id="q" value="How do I avoid GitHub rate limits?"><button class="btn" id="go">Search</button></div><div id="hits"></div><p class="note">This small demo ranks passages by matching words in your browser. The real app compares embeddings and has a language model write the answer.</p></div></div></div></header>
+<main><section class=""><div class="w"><h2>From Markdown file to grounded answer</h2><ol class="g"><li><h3>Discover</h3><p>Enter <code>owner/repo</code>. The GitHub service lists every <code>.md</code> file so you can pick the ones that matter.</p></li><li><h3>Ingest</h3><p>LlamaIndex splits each file, a Nebius embedding model turns the parts into vectors, and MongoDB Atlas stores them with the repo name.</p></li><li><h3>Retrieve</h3><p>Your question is matched against that one repository and the five closest passages are returned.</p></li><li><h3>Answer</h3><p>The language model is told to use only those passages and to say so when something is missing. Source files are listed with scores.</p></li></ol></div></section><section class="t"><div class="w"><h2>What it is made of</h2><div class="scroll"><table><thead><tr><th>Part</th><th>Technology</th><th>Where</th></tr></thead><tbody><tr><td>Interface</td><td>NiceGUI, on port 8000</td><td><code>app/main.py</code></td></tr><tr><td>GitHub access</td><td>GitHub API with an optional token</td><td><code>app/services/github.py</code></td></tr><tr><td>Retrieval</td><td>LlamaIndex, top 5 matches; semantic, text or hybrid search</td><td><code>app/services/search.py</code></td></tr><tr><td>Models</td><td>Nebius: <code>bge-en-icl</code> embeddings and <code>gemma-2-9b-it-fast</code></td><td><code>app/llm/</code></td></tr><tr><td>Storage</td><td>MongoDB Atlas vector search and metadata</td><td><code>app/db/</code></td></tr></tbody></table></div></div></section><section class=""><div class="w"><h2>Run it</h2><pre>git clone https://github.com/bishal7448/repo_mcp.git
+cd repo_mcp
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.sample .env      # add your Nebius, MongoDB and GitHub values
+python app/main.py</pre><p class="note">You need a Nebius API key and a MongoDB Atlas cluster. A GitHub token is optional and raises the rate limit.</p></div></section></main>
+<footer><div class="w"><span>Built by <a href="https://github.com/bishal7448">Bishal Saha</a></span><a href="https://github.com/bishal7448/repo_mcp">github.com/bishal7448/repo_mcp</a></div></footer>
+<script>{const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=[['Ingestion','To ingest a repository, open the Ingestion tab, enter owner/repo, click Discover Docs, choose the Markdown files and start ingestion.'],['Query','To ask questions, open the Query tab, select an ingested repository and type a question. Answers list the source files used.'],['Configuration','Copy .env.sample to .env and set GITHUB_API_KEY, NEBIUS_API_KEY and MONGODB_URI before you start the app.'],['Search modes','Search can run in default semantic mode, text_search keyword mode, or hybrid mode, which combines both.'],['Vector storage','MongoDB Atlas stores vectors and metadata. Embeddings have 4096 dimensions and use the index doc_mcp_vector_index.'],['Management','The Management tab shows repository statistics and lets you delete data that was ingested.'],['GitHub limits','A GitHub token is optional. It avoids rate limits when files are fetched from GitHub.'],['Prompt rules','The assistant may use only the retrieved context. If information is missing or unclear it must say so instead of guessing.']];
+const stop=new Set('the a an is are to of in and or it do i how what when which for with can does you your be on this that'.split(' ')),tok=s=>(s.toLowerCase().match(/[a-z0-9_]+/g)||[]).filter(w=>!stop.has(w)).map(w=>w.replace(/(ories|ory)$/,'or').replace(/(ing|ion|ed|s)$/,'').replace(/e$/,''));
+const T=C.map(c=>tok(c[0]+' '+c[1])),idf=w=>Math.log(1+C.length/(1+T.filter(t=>t.includes(w)).length));
+const go=()=>{const q=[...new Set(tok($('#q').value))],mx=q.reduce((a,w)=>a+idf(w),0)||1;const r=C.map((c,i)=>[c,q.reduce((a,w)=>a+(T[i].includes(w)?idf(w):0),0)/mx]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);$('#hits').innerHTML=r.length?r.map(([c,s])=>`<div class="h"><header>${c[0]}<span>${s.toFixed(2)}</span></header><p>${c[1]}</p><i style="width:${s*100}%"></i></div>`).join(''):'<div class="h"><p>No passage matches those words. Try asking about tokens, search or storage.</p></div>'};
+$('#go').addEventListener('click',go);$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')go()});go();
+}</script></body></html>
