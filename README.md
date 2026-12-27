@@ -1,6 +1,6 @@
 # Repo-MCP: Repository Documentation RAG System
 
-**Website:** [bishal7448.github.io/repo_mcp/](https://bishal7448.github.io/repo_mcp/)
+**Website:** [bishal7448.github.io/repo_mcp](https://bishal7448.github.io/repo_mcp)
 
 Repo-MCP is a **NiceGUI-based application** designed to ingest GitHub repository documentation and enable interactive Q&A using Retrieval Augmented Generation (RAG).
 
